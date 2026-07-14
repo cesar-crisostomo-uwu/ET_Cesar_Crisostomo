@@ -1,5 +1,4 @@
 
-
 prendas = {
 'S001': ['Polera Basica', 'polera', 'M', 'negro', 'algodon',
 True],
@@ -45,7 +44,6 @@ def leer_opcion():
         print("ingrese una opcion valida")
         return 0
        
-
 #opcion 1
 def unidades_categoria(categoria, prendas , bodega):
    total= 0
@@ -70,11 +68,12 @@ def busqueda_precio (precio_min,precio_max, prendas, bodega):
          else:
             print("No hay prendas en este rango de precios")
     
-
 #opcion 3
-def buscar_codigo(codigo, prendas, bodega):
-   for codigo in prendas:
-
+def buscar_codigo(codigo, diccionario):
+   for clave in diccionario:
+      if clave.lower() == codigo.lower():
+         return True
+   return False
 
 def valida_codigo(codigo, prendas, bodega):
    if codigo.strip() == "":
@@ -83,8 +82,6 @@ def valida_codigo(codigo, prendas, bodega):
       return False
    else:
       return True
-
-
 
 def agregar_prenda(codigo, nombre, vategoria, color, material, es_unisex, precio, unidades,bodega ):
 
@@ -95,7 +92,6 @@ def agregar_prenda(codigo, nombre, vategoria, color, material, es_unisex, precio
    prendas[codigo] = [nombre, categoria, talla , color , material, unisex_]
    bodega[codigo] = [int(precio),int(unidades)]
    return True
-
 
 def valida_nombre(nombre):
    return nombre.strip() !=""
@@ -127,23 +123,17 @@ def valida_unidades(unidades):
    except ValueError:
       return False
        
-
 def eliminar_prendas(codigo, prendas, bodega):
    if buscar_codigo(codigo,prendas):
-      for clave in list (prendas)
-         if clave.lower() == codigo.lower()
+      for clave in list(prendas):
+         if clave.lower() == codigo.lower():
             del prendas[clave]
             del bodega[clave]
             return True
          return False
       
-      
-
-
-
-
 while True:
-   opcion = int(input"ingrese una opcion")
+   opcion = int(input("ingrese una opcion"))
    leer_opcion()
 
    if opcion == 1:
@@ -151,7 +141,6 @@ while True:
       unidades_categoria(categoria,prendas,bodega)
    
    elif opcion == 2:
-      while True:
          try:
             precio_min = int(input("ingrese el precio minimo"))
             precio_max = int(input("ingrese el precio maximo"))
@@ -163,7 +152,44 @@ while True:
             print("debe ingresar numeros enteros")
       
    elif opcion == 3:
-            
+      try:
+         codigo = input ("ingrese el codigo dela prenda")
+         valida_codigo()
+         nuevo_precio = int(input("ingrese el nuevo precio"))
+         print("precio actualizado")
+         break
+      except ValueError:
+         print("debe ingresar un numero entero")
+
+      if nuevo_precio(codigo, nuevo_precio, bodega):
+         print("precio actualizado")
+      else:
+         print("el codigo no existe")   
+   elif opcion == 4:
+      codigo = input("ingrese el codigo dela prenda")
+      nombre = input("ingrese el nombre de la prenda")
+      categoria = input("ingrese el nombre de la categoria")
+      talla = input("ingrese la talla de la prenda")
+      color = input("ingrese el color de la prenda")
+      materia = input ("ingresa el materia de la prenda")
+      es_unisex = input("ingresa el sexo de la prenda")
+      precio = input("ingrese el precio de la prenda")
+      unidades = print("ingrese el numero de unidades")
+
+   elif opcion == 5:
+
+      codigo = input ("ingrese el codigo dela prenda que quiere eliminar")
+      if eliminar_prendas(codigo, prendas, bodega):
+         print("prenda eliminada")
+      else:
+         print("el codigo no existe")
+
+   elif opcion == 6:
+      print("Programa finalizado.")
+      break
+
+
+
       
             
 
