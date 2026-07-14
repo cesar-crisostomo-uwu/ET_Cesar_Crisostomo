@@ -23,7 +23,7 @@ bodega = {
 }
 
 
-
+#validacion de opcion
 def leer_opcion():
 
    print("========== MENÚ PRINCIPAL ==========")
@@ -46,6 +46,7 @@ def leer_opcion():
         return 0
        
 
+#opcion 1
 def unidades_categoria(categoria, prendas , bodega):
    total= 0
    for codigo in prendas:
@@ -53,19 +54,66 @@ def unidades_categoria(categoria, prendas , bodega):
       unidades = bodega [codigo[1]]
       print("El total de unidades disponibles es:{total}")
 
-def busqueda_precio (precio_min,precio_max, prendas , bodega):
-   re
-   
+#opcion 2
 
-def valida_codigo(codigo):
+def busqueda_precio (precio_min,precio_max, prendas, bodega):
+   resutados = []
+   for codigo in bodega:
+      precio = bodega[codigo][0]
+      unidades = bodega[cpdigo][1]
+      if precio_min <= precio <= precio_max and unidades !=0:
+         resutados.append(f"{nombre}---{codigo}")
+
+         resutados.sort()
+         if resutados:
+            print(f"las prendas encontradas son: {resultados}")
+         else:
+            print("No hay prendas en este rango de precios")
+    
+
+#opcion 3
+def buscar_codigo(codigo, prendas, bodega):
+   for codigo in prendas:
+
+
+def valida_codigo(codigo, prendas, bodega):
+   if codigo.strip() == "":
+      return False
+   if buscar_codigo (codigo, prendas) or busqueda_precio(codigo,bodega):
+      return False
+   else:
+      return True
+
+
+
+def agregar_prenda(codigo, nombre, vategoria, color, material, es_unisex, precio, unidades,bodega ):
+
+   if buscar_codigo(codigo, prendas):
+      return False
    
-def valida_texto(texto):
-   return texto.strip() !=""
+   unisex_ = es_unisex.strip().lower() == "s"
+   prendas[codigo] = [nombre, categoria, talla , color , material, unisex_]
+   bodega[codigo] = [int(precio),int(unidades)]
+   return True
+
+
+def valida_nombre(nombre):
+   return nombre.strip() !=""
+
+def valida_categoria(categoria):
+   return categoria.strip() !=""
+
+def valida_talla(talla):
+   return talla.strip() !=""
+
+def valida_color(color):
+   return color.strip() !=""
+
+def valida_material(material):
+   return material.strip() !=""
 
 def valida_es_unisex(es_unisex):
    return es_unisex.strip().lower() in ('s','n')
-   
-   
 
 def valida_precio(precio):
    try:
@@ -79,8 +127,47 @@ def valida_unidades(unidades):
    except ValueError:
       return False
        
+
+def eliminar_prendas(codigo, prendas, bodega):
+   if buscar_codigo(codigo,prendas):
+      for clave in list (prendas)
+         if clave.lower() == codigo.lower()
+            del prendas[clave]
+            del bodega[clave]
+            return True
+         return False
+      
       
 
-opcion = int(input("elija una opcion"))
-    if opcion == 1:
-       print("prueba")
+
+
+
+while True:
+   opcion = int(input"ingrese una opcion")
+   leer_opcion()
+
+   if opcion == 1:
+      categoria = input("ingrese la categoria a consultar")
+      unidades_categoria(categoria,prendas,bodega)
+   
+   elif opcion == 2:
+      while True:
+         try:
+            precio_min = int(input("ingrese el precio minimo"))
+            precio_max = int(input("ingrese el precio maximo"))
+            if precio_min < 0 or precio_max < 0 or precio_min > precio_max:
+               print("debe ingresar valores validos")
+               continue
+            break
+         except ValueError:
+            print("debe ingresar numeros enteros")
+      
+   elif opcion == 3:
+            
+      
+            
+
+
+   
+
+      
